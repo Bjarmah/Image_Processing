@@ -1,5 +1,20 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from PIL import Image
+from pathlib import Path
+
+# 1. Define project directories
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_DIR = BASE_DIR / "input"
+RESULTS_DIR = BASE_DIR / "results"
+
+RESULTS_DIR.mkdir(exist_ok=True)
+
+
+image_path = INPUT_DIR / "distorted_barbara.png"
+
+image = Image.open(image_path).convert("L")
+
 
 x = np.tile(np.linspace(100, 150, 256), (256, 1))
 x = x + np.random.default_rng(0).normal(0, 2, x.shape)
