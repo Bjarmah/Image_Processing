@@ -19,6 +19,11 @@ x = np.array(image)
 low_pix = np.percentile(x, 1)
 high_pix = np.percentile(x, 99)
 
+num_dark = np.sum(x < low_pix)
+num_bright = np.sum(x > high_pix)
+print(f"Pixels darker than 48: {num_dark}")
+print(f"Pixels brighter than 147: {num_bright}")
+
 print(f"Original Low Percentile: {low_pix}")
 print(f"Original Maximum pixel value: {high_pix}")
 
