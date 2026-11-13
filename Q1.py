@@ -42,6 +42,7 @@ ax[1, 0].set_title('Histogram of Original Image')
 #Stretched
 ax[0, 1].imshow(stretched, cmap='gray', vmin=0, vmax=255)
 ax[0, 1].set_title('Stretched Image')
+
 ax[1, 1].hist(stretched.ravel(), bins=256, range=(0, 256), color='gray')
 ax[1, 1].set_xlabel('Pixel Value')
 ax[1, 1].set_ylabel('Frequency')
