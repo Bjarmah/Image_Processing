@@ -19,7 +19,7 @@ x = np.array(image)
 low_pix = np.percentile(x, 1)
 high_pix = np.percentile(x, 99)
 
-print(f"Original Minimum pixel value: {low_pix}")
+print(f"Original Low Percentile: {low_pix}")
 print(f"Original Maximum pixel value: {high_pix}")
 
 stretched = (x.astype(float) - low_pix) / (high_pix - low_pix) * 255
