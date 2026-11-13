@@ -16,13 +16,13 @@ image_path = INPUT_DIR / "distorted_barbara.png"
 image = Image.open(image_path).convert("L")
 
 x = np.array(image)
-min_pixel = np.min(x)
-max_pixel = np.max(x)
+low_pix = np.percentile(x, 1)
+high_pix = np.percentile(x, 99)
 
-print(f"Original Minimum pixel value: {min_pixel}")
-print(f"Original Maximum pixel value: {max_pixel}")
+print(f"Original Minimum pixel value: {low_pix}")
+print(f"Original Maximum pixel value: {high_pix}")
 
-stretched = (x.astype(float) - min_pixel) / (max_pixel - min_pixel) * 255
+stretched = (x.astype(float) - low_pix) / (high_pix - low_pix) * 255
 stretched = np.clip(stretched, 0, 255).astype(np.uint8)
 
 print(f"Stretched Minimum pixel value: {np.min(stretched)}")
@@ -50,4 +50,5 @@ ax[1, 1].set_title('Histogram of Stretched Image')
 
 plt.tight_layout()
 plt.savefig(RESULTS_DIR / "Q1.png", dpi=300)
+Image.fromarray(stretched).save(RESULTS_DIR / "Q1_Barbara_Restored-Stretched.png")
 plt.show()
