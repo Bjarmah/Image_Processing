@@ -49,5 +49,5 @@ ax[1, 1].set_ylabel('Frequency')
 ax[1, 1].set_title('Histogram of Stretched Image')
 
 plt.tight_layout()
-plt.savefig(RESULTS_DIR / "Q1.png", dpi=300)  
+plt.savefig(RESULTS_DIR / "Q1.png", dpi=300)
 plt.show()
