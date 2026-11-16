@@ -3,12 +3,11 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from pathlib import Path
 
-# 1. Define project directories
+
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_DIR = BASE_DIR / "input"
 RESULTS_DIR = BASE_DIR / "results"
 
-RESULTS_DIR.mkdir(exist_ok=True)
 
 
 image_path = INPUT_DIR / "distorted_barbara.png"
@@ -22,10 +21,10 @@ high_pix = np.percentile(x, 99)
 num_dark = np.sum(x < low_pix)
 num_bright = np.sum(x > high_pix)
 print(f"Pixels darker than 48: {num_dark}")
-print(f"Pixels brighter than 147: {num_bright}")
+print(f"Pixels above upper percentile {num_bright}")
 
-print(f"Original Low Percentile: {low_pix}")
-print(f"Original Maximum pixel value: {high_pix}")
+print(f"Original 1st Percentile: {low_pix}")
+print(f"Original 99th Percentile: {high_pix}")
 
 stretched = (x.astype(float) - low_pix) / (high_pix - low_pix) * 255
 stretched = np.clip(stretched, 0, 255).astype(np.uint8)
