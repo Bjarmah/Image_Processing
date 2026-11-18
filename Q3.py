@@ -49,7 +49,8 @@ ax[2].set_title("Gaussian Noise")
 
 
 plt.tight_layout()
-plt.show()
+
 plt.savefig(RESULTS_DIR / "Q3_Salt_and_Pepper_Noise.png", dpi=300)
 
 
+plt.show()
