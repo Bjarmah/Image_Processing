@@ -12,7 +12,7 @@ image = cv2.imread(str(image_path))
 
 original = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-gaussian_kernel = (5, 5)
+gaussian_kernel = (21, 21)
 gaussian_sigma = 1.5
 gaussian_blurred = cv2.GaussianBlur(original, gaussian_kernel, gaussian_sigma)
 
@@ -32,6 +32,8 @@ ax[2].set_title(f"Median Filtered {median_kernel}x{median_kernel}")
 
 cv2.imwrite(str(RESULTS_DIR / "Gaussian_Blurred.png"),cv2.cvtColor(gaussian_blurred, cv2.COLOR_RGB2BGR))
 cv2.imwrite(str(RESULTS_DIR / "Median_Filtered.png"),cv2.cvtColor(median_filtered, cv2.COLOR_RGB2BGR))
+
+
 
 plt.tight_layout()
 
