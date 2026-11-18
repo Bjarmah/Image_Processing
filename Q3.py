@@ -9,12 +9,13 @@ RESULTS_DIR = BASE_DIR / "results"
 
 image_path = INPUT_DIR / "giant.png"
 
-original = Image.open(image_path)
-
-original_array = np.array(original, dtype=np.float)
+original = Image.open(image_path).convert("RGB")
+original_array = np.array(original, np.float32)
 
 print(f"Original Minimum pixel value: ",original_array.min())
 print(f"Original Maximum pixel value: ",original_array.max())
 print("Image Shape: ", original_array.shape)
+
+
 
 
