@@ -35,7 +35,7 @@ noise = np.random.normal(0, 25, original_array.shape)
 gaussian_noisy = original_array.copy() + noise
 gaussian_noisy = np.clip(gaussian_noisy, 0, 255)
 
-fig, ax = plt.subplots(1, 2, figsize= (15, 5))
+fig, ax = plt.subplots(1, 3, figsize= (15, 5))
 ax[0].imshow(original)
 ax[0].set_title("Original Image")
 ax[0].axis("off")
@@ -49,6 +49,7 @@ ax[2].set_title("Gaussian Noise")
 
 
 plt.tight_layout()
+plt.show()
 plt.savefig(RESULTS_DIR / "Q3_Salt_and_Pepper_Noise.png", dpi=300)
 
 
