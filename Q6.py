@@ -23,7 +23,7 @@ def to_uint8(a):
 d0 = 30        # cut-off radius (pixels from the centre of the spectrum)
 k = 1.5        # high-boost gain for sharpening
 
-names = ["giant.png", "lena.jpg"]
+names = ["giant.png", "lena.bmp"]
 fig, ax = plt.subplots(2, 6, figsize=(24, 8.5))
 
 for row, name in enumerate(names):

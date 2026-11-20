@@ -84,7 +84,7 @@ def my_canny(gray, sigma=1.4, size=5, low_ratio=0.04, high_ratio=0.12):
     return mag, nms, (edges * 255).astype(np.uint8)
 
 # ---------- 2. LOAD + RUN ----------
-names = ["giant.png", "lena.jpg"]
+names = ["giant.png", "lena.bmp"]
 fig, ax = plt.subplots(2, 5, figsize=(20, 8.5))
 
 for row, name in enumerate(names):

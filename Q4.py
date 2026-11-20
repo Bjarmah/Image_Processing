@@ -9,7 +9,7 @@ RESULTS_DIR = BASE_DIR / "results"
 RESULTS_DIR.mkdir(exist_ok=True)
 
 # ---------- 1. LOAD IMAGES (grayscale) ----------
-names = ["giant.png", "lena.jpg"]
+names = ["giant.png", "lena.bmp"]
 images = {n: cv2.imread(str(INPUT_DIR / n), cv2.IMREAD_GRAYSCALE) for n in names}
 
 # ---------- 2. EDGE DETECTION ----------
